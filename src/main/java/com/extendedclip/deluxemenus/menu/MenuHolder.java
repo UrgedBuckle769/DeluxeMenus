@@ -2,7 +2,9 @@ package com.extendedclip.deluxemenus.menu;
 
 import com.extendedclip.deluxemenus.DeluxeMenus;
 import com.extendedclip.deluxemenus.menu.options.MenuOptions;
+import com.extendedclip.deluxemenus.utils.AdventureUtils;
 import com.extendedclip.deluxemenus.utils.StringUtils;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
@@ -35,7 +37,9 @@ public class MenuHolder implements InventoryHolder {
     private boolean updating;
     private boolean parsePlaceholdersInArguments;
     private boolean parsePlaceholdersAfterArguments;
+    private boolean useMiniMessages;
     private Map<String, String> typedArgs;
+    private TagResolver tagResolvers;
 
     public MenuHolder(final @NotNull DeluxeMenus plugin, final @NotNull Player viewer) {
         this.plugin = plugin;
@@ -347,6 +351,31 @@ public class MenuHolder implements InventoryHolder {
 
     public void setTypedArgs(Map<String, String> typedArgs) {
         this.typedArgs = typedArgs;
+    }
+
+    public void loadTagResolvers() {
+        final Player player = this.placeholderPlayer != null ? this.placeholderPlayer : this.getViewer();
+        if (player == null) {
+            this.tagResolvers = TagResolver.empty();
+            return;
+        }
+
+        final List<TagResolver> resolvers = new ArrayList<>();
+        resolvers.add(AdventureUtils.createArgumentTagResolver(this.typedArgs));
+        resolvers.add(AdventureUtils.createPlaceholderAPITagResolver(player));
+        this.tagResolvers = TagResolver.builder().resolvers(resolvers).build();
+    }
+
+    public TagResolver getTagResolvers() {
+        return this.tagResolvers;
+    }
+
+    public void useMiniMessages(final boolean useMiniMessages) {
+        this.useMiniMessages = useMiniMessages;
+    }
+
+    public boolean useMiniMessages() {
+        return this.useMiniMessages;
     }
 
     public void parsePlaceholdersInArguments(final boolean parsePlaceholdersInArguments) {

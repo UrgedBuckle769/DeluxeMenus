@@ -1,0 +1,38 @@
+name: Manual Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: 'Build number (optional)'
+        required: false
+        default: 'manual'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up JDK 21
+      uses: actions/setup-java@v4
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v3
+
+    - name: Build with Gradle Wrapper
+      run: ./gradlew shadowJar
+      env:
+        BUILD_NUMBER: '${{ github.event.inputs.build_number }}'
+
+    - name: Upload build
+      uses: actions/upload-artifact@v4.3.3
+      with:
+        name: 'DeluxeMenus-Manual-Build-${{ github.event.inputs.build_number }}-${{ github.sha }}'
+        path: build/libs

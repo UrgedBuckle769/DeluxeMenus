@@ -104,6 +104,12 @@ public final class VersionHelper {
 
     public static final boolean IS_HEX_VERSION = CURRENT_VERSION >= V1_16;
 
+    /**
+     * Checks if the version supports Component titles in inventories
+     * Paper versions above 1.20.5 would be true
+     */
+    public static final boolean IS_COMPONENT_TITLE_VERSION = IS_PAPER && CURRENT_VERSION >= V1_20_5;
+
     private static List<InventoryType> CHEST_INVENTORY_TYPES = null;
 
     private static List<InventoryType> VALID_INVENTORY_TYPES = null;

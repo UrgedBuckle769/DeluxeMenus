@@ -10,11 +10,14 @@ import com.extendedclip.deluxemenus.menu.options.MenuOptions;
 import com.extendedclip.deluxemenus.requirement.RequirementList;
 import com.extendedclip.deluxemenus.utils.DebugLevel;
 import com.extendedclip.deluxemenus.utils.StringUtils;
+import com.extendedclip.deluxemenus.utils.VersionHelper;
 
 import java.util.*;
 import java.util.Map.Entry;
 import java.util.logging.Level;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
@@ -338,14 +341,40 @@ public class Menu {
 
             this.options.openHandler().ifPresent(h -> h.onClick(holder));
 
-            String title = StringUtils.color(holder.setPlaceholdersAndArguments(this.options.title()));
+            String titleString = holder.setPlaceholdersAndArguments(this.options.title());
+            Object title;
+            
+            if (this.options.useMiniMessage() && VersionHelper.IS_COMPONENT_TITLE_VERSION) {
+                try {
+                    title = MiniMessage.miniMessage().deserialize(titleString);
+                } catch (Exception e) {
+                    plugin.debug(
+                            DebugLevel.HIGH,
+                            Level.WARNING,
+                            "Failed to parse MiniMessage for menu title: " + this.options.name(),
+                            "Error: " + e.getMessage(),
+                            "Falling back to traditional color codes"
+                    );
+                    title = StringUtils.color(titleString);
+                }
+            } else {
+                title = StringUtils.color(titleString);
+            }
 
             Inventory inventory;
 
             if (this.options.type() != InventoryType.CHEST) {
-                inventory = Bukkit.createInventory(holder, this.options.type(), title);
+                if (VersionHelper.IS_COMPONENT_TITLE_VERSION && title instanceof Component) {
+                    inventory = Bukkit.createInventory(holder, this.options.type(), (Component) title);
+                } else {
+                    inventory = Bukkit.createInventory(holder, this.options.type(), (String) title);
+                }
             } else {
-                inventory = Bukkit.createInventory(holder, this.options.size(), title);
+                if (VersionHelper.IS_COMPONENT_TITLE_VERSION && title instanceof Component) {
+                    inventory = Bukkit.createInventory(holder, this.options.size(), (Component) title);
+                } else {
+                    inventory = Bukkit.createInventory(holder, this.options.size(), (String) title);
+                }
             }
 
             holder.setInventory(inventory);

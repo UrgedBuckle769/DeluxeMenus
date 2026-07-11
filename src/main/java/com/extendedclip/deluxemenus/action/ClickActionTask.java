@@ -117,7 +117,7 @@ public class ClickActionTask extends BukkitRunnable {
                 break;
 
             case MESSAGE:
-                player.sendMessage(StringUtils.color(executable));
+                player.sendMessage(StringUtils.parseMiniMessageOrLegacy(executable));
                 break;
 
             case LOG:
@@ -149,7 +149,7 @@ public class ClickActionTask extends BukkitRunnable {
                 break;
 
             case BROADCAST:
-                Bukkit.broadcastMessage(StringUtils.color(executable));
+                Bukkit.broadcastMessage(StringUtils.parseMiniMessageOrLegacy(executable));
                 break;
 
             case CLOSE:

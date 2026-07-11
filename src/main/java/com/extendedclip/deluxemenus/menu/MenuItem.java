@@ -271,7 +271,7 @@ public class MenuItem {
 
         if (this.options.displayName().isPresent()) {
             final String displayName = holder.setPlaceholdersAndArguments(this.options.displayName().get());
-            itemMeta.setDisplayName(StringUtils.color(displayName));
+            itemMeta.setDisplayName(StringUtils.parseMiniMessageOrLegacy(displayName));
         }
 
         List<String> lore = new ArrayList<>();

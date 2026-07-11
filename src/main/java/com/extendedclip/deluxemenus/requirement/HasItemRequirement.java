@@ -121,8 +121,8 @@ public class HasItemRequirement extends Requirement {
             if (wrapper.getName() != null) {
                 if (!metaToCheck.hasDisplayName()) return false;
 
-                String name = StringUtils.color(holder.setPlaceholdersAndArguments(wrapper.getName()));
-                String nameToCheck = StringUtils.color(holder.setPlaceholdersAndArguments(metaToCheck.getDisplayName()));
+                String name = StringUtils.parseMiniMessageOrLegacy(holder.setPlaceholdersAndArguments(wrapper.getName()));
+                String nameToCheck = StringUtils.parseMiniMessageOrLegacy(holder.setPlaceholdersAndArguments(metaToCheck.getDisplayName()));
 
                 if (wrapper.checkNameContains() && wrapper.checkNameIgnoreCase()) {
                     if (!org.apache.commons.lang3.StringUtils.containsIgnoreCase(nameToCheck, name)) return false;
@@ -139,8 +139,8 @@ public class HasItemRequirement extends Requirement {
                 List<String> loreX = metaToCheck.getLore();
                 if (loreX == null) return false;
 
-                String lore = wrapper.getLoreList().stream().map(holder::setPlaceholdersAndArguments).map(StringUtils::color).collect(Collectors.joining("&&"));
-                String loreToCheck = loreX.stream().map(holder::setPlaceholdersAndArguments).map(StringUtils::color).collect(Collectors.joining("&&"));
+                String lore = wrapper.getLoreList().stream().map(holder::setPlaceholdersAndArguments).map(StringUtils::parseMiniMessageOrLegacy).collect(Collectors.joining("&&"));
+                String loreToCheck = loreX.stream().map(holder::setPlaceholdersAndArguments).map(StringUtils::parseMiniMessageOrLegacy).collect(Collectors.joining("&&"));
 
                 if (wrapper.checkLoreContains() && wrapper.checkLoreIgnoreCase()) {
                     if (!org.apache.commons.lang3.StringUtils.containsIgnoreCase(loreToCheck, lore)) return false;
@@ -157,8 +157,8 @@ public class HasItemRequirement extends Requirement {
                 List<String> loreX = metaToCheck.getLore();
                 if (loreX == null) return false;
 
-                String lore = StringUtils.color(holder.setPlaceholdersAndArguments(wrapper.getLore()));
-                String loreToCheck = loreX.stream().map(holder::setPlaceholdersAndArguments).map(StringUtils::color).collect(Collectors.joining("&&"));
+                String lore = StringUtils.parseMiniMessageOrLegacy(holder.setPlaceholdersAndArguments(wrapper.getLore()));
+                String loreToCheck = loreX.stream().map(holder::setPlaceholdersAndArguments).map(StringUtils::parseMiniMessageOrLegacy).collect(Collectors.joining("&&"));
 
                 if (wrapper.checkLoreContains() && wrapper.checkLoreIgnoreCase()) {
                     return org.apache.commons.lang3.StringUtils.containsIgnoreCase(loreToCheck, lore);

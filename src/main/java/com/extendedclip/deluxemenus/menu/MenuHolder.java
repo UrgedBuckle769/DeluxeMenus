@@ -304,7 +304,7 @@ public class MenuHolder implements InventoryHolder {
                         ItemMeta meta = i.getItemMeta();
 
                         if (item.options().displayNameHasPlaceholders() && item.options().displayName().isPresent()) {
-                            meta.setDisplayName(StringUtils.color(setPlaceholdersAndArguments(item.options().displayName().get())));
+                            meta.setDisplayName(StringUtils.parseMiniMessageOrLegacy(setPlaceholdersAndArguments(item.options().displayName().get())));
                         }
 
                         if (item.options().loreHasPlaceholders()) {

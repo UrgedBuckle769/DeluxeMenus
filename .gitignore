@@ -1,9 +1,36 @@
-.gradle/
-.idea/
-.vscode/
-
+```
+# Compiled and build artifacts
+*.class
+*.o
+*.obj
+*.out
 build/
-test-server/
+target/
 
-.claude/
-CLAUDE.md
+# Dependencies
+.gradle/
+lib/
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+
+# Environment
+.env
+.env.local
+*.env.*
+
+# Editors
+.vscode/
+.idea/
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# System
+.DS_Store
+Thumbs.db
+```

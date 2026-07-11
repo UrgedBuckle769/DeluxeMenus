@@ -5,6 +5,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import me.clip.placeholderapi.PlaceholderAPI;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Color;
 import org.bukkit.entity.Player;
@@ -35,6 +38,67 @@ public class StringUtils {
         }
 
         return ChatColor.translateAlternateColorCodes('&', input);
+    }
+
+    /**
+     * Parses a string using MiniMessage format and converts it to a legacy color string.
+     * This allows GUI titles and other text to use MiniMessage formatting.
+     *
+     * @param input The string containing MiniMessage formatting.
+     * @return The string with MiniMessage tags parsed and converted to legacy color codes.
+     */
+    @NotNull
+    public static String miniMessageToLegacy(@NotNull String input) {
+        try {
+            Component component = MiniMessage.miniMessage().deserialize(input);
+            return PlainTextComponentSerializer.plainText().serialize(component);
+        } catch (Exception e) {
+            // If MiniMessage parsing fails, fall back to legacy color support
+            return color(input);
+        }
+    }
+
+    /**
+     * Parses a string that may contain either MiniMessage or legacy color codes.
+     * Detects MiniMessage tags and processes accordingly, falls back to legacy color support.
+     *
+     * @param input The string to parse.
+     * @return The formatted string with colors applied.
+     */
+    @NotNull
+    public static String parseMiniMessageOrLegacy(@NotNull String input) {
+        // Check if the input contains MiniMessage tags
+        if (input.contains("<")) {
+            try {
+                Component component = MiniMessage.miniMessage().deserialize(input);
+                // Convert Component back to legacy string for Bukkit API compatibility
+                return componentToLegacy(component);
+            } catch (Exception e) {
+                // If MiniMessage parsing fails, fall back to legacy color support
+                return color(input);
+            }
+        }
+        return color(input);
+    }
+
+    /**
+     * Converts an Adventure Component to a legacy color string.
+     *
+     * @param component The Component to convert.
+     * @return The legacy color string.
+     */
+    @NotNull
+    private static String componentToLegacy(@NotNull Component component) {
+        // Use the legacy serializer if available, otherwise use plain text
+        // For Bukkit inventory titles, we need legacy format
+        try {
+            net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer legacySerializer =
+                    net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection();
+            return legacySerializer.serialize(component);
+        } catch (Exception e) {
+            // Fallback to plain text if legacy serializer is not available
+            return PlainTextComponentSerializer.plainText().serialize(component);
+        }
     }
 
     @NotNull

@@ -1,5 +1,6 @@
 package com.extendedclip.deluxemenus.utils;
 
+import com.extendedclip.deluxemenus.DeluxeMenus;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -10,6 +11,7 @@ import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.md_5.bungee.api.ChatColor;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -25,6 +27,10 @@ public final class AdventureUtils {
 
     private AdventureUtils() {
         throw new AssertionError("Util classes should not be initialized");
+    }
+
+    public static void sendJson(@NotNull final DeluxeMenus plugin, CommandSender sender, String json) {
+        plugin.audiences().sender(sender).sendMessage(fromJson(json));
     }
 
     public static Component fromJson(String json) {

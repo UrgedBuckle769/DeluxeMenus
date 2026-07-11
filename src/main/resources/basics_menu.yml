@@ -118,6 +118,7 @@ items:
 #       material: head-<name of player>
 #       material: basehead-<value> from https://minecraft-heads.com/custom-heads
 #       material: hdb-<HeadDatabase id> (requires plugin HeadDatabase)
+#       material: craftengine-<namespace>:<item_id> (requires plugin CraftEngine)
 #       data: <integer, used for data values for wool etc>
 #       amount: <amount of this item to show>
 #       slot: <slot number to put this item, slots start at 0 and end at 53 for a size 54 inventory>
